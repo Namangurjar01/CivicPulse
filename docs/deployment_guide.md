@@ -72,12 +72,15 @@ This technical guide specifies the multi-cloud free-tier production hosting stra
 ### Step 2: Deploy Backend on Render
 1. Navigate to [https://render.com](https://render.com) and create a free account.
 2. Click **New +** -> **Web Service**.
-3. Connect your GitHub repository: `CivicPulse`.
+3. Connect your GitHub repository: `https://github.com/Namangurjar01/CivicPulse`.
 4. Configure service settings:
    - **Name:** `civicpulse-backend`
-   - **Environment:** `Docker` (or `Python 3`)
+   - **Environment:** `Python 3`
    - **Root Directory:** `backend`
-   - **Dockerfile Path:** `./Dockerfile`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+     > [!WARNING]
+     > Do **NOT** leave Render's default placeholder `gunicorn your_application.wsgi`. Replace it with the Uvicorn command above, or your build will exit with status 127 (`gunicorn: command not found`).
    - **Instance Type:** `Free`
 5. Configure Environment Variables:
    - `APP_ENV`: `production`
